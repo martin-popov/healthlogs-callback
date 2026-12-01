@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  The page a bank's consent comes back to, for Enable Banking applications that take only https redirect URLs:
+  it forwards the code and the state, untouched and unread, to the app's own address (healthlogs://bank-callback),
+  where the web authentication session of the Finance tab is waiting for them. Host it anywhere static (GitHub
+  Pages, say), register its address as a redirect URL of the application in Enable Banking's control panel, and
+  put the same address in Finance Settings. Nothing is stored or sent elsewhere.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Back to Health Logs</title>
+<style>
+  body { font: -apple-system-body, system-ui, sans-serif; margin: 2rem 1rem; color: #1c1c1e; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f2f2f7; background: #000; } a { color: #0a84ff; } }
+</style>
+<p id="text">Returning to Health Logs…</p>
+<p><a id="open" href="healthlogs://bank-callback">Open Health Logs</a></p>
+<script>
+  var target = "healthlogs://bank-callback" + location.search;
+  document.getElementById("open").href = target;
+  location.replace(target);
+</script>
+</html>
